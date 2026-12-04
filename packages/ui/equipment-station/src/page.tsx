@@ -54,6 +54,7 @@ import {
 } from '@snap-rail/ui/components'
 import { useClient } from '@snap-rail/ui/runtime'
 import { useEffect, useState, type ReactNode } from 'react'
+import { pointColumnsOf, pointFieldText } from './point-columns.ts'
 
 /** Connection status → LED tone. */
 function toneOf(status: ConnectionSnapshot['status'] | undefined): 'neutral' | 'success' | 'warning' | 'danger' {
@@ -135,6 +136,12 @@ function DeviceCard(props: {
 }): ReactNode {
   const { device, connection, driver } = props
   const pointCount = device.groups.reduce((total, group) => total + group.points.length, 0)
+  // The dialect schema decides the columns: one per driver field, labelled by
+  // the driver's own `.meta({ title })`. Stored keys the schema no longer
+  // declares still get a column; only a device with no dialect fields at all
+  // keeps the single JSON cell so the rows stay inspectable.
+  const columns = pointColumnsOf(schemaNodeOf(driver?.schemas.point), device.groups)
+  const emptyMark = <span style={{ color: 'var(--snap-color-muted)' }}>—</span>
   return (
     <Card>
       <CardHeader>
@@ -174,7 +181,9 @@ function DeviceCard(props: {
                       <TableRow>
                         <TableHead>点位</TableHead>
                         <TableHead>类型</TableHead>
-                        <TableHead>地址配置</TableHead>
+                        {columns.length === 0
+                          ? <TableHead>地址配置</TableHead>
+                          : columns.map(column => <TableHead key={column.key}>{column.title}</TableHead>)}
                         <TableHead>操作</TableHead>
                       </TableRow>
                     </TableHeader>
@@ -183,11 +192,22 @@ function DeviceCard(props: {
                         <TableRow key={point.name}>
                           <TableCell>{point.name}</TableCell>
                           <TableCell>{group.type}</TableCell>
-                          <TableCell>
-                            <code style={{ fontFamily: 'var(--snap-font-mono)', fontSize: 'var(--snap-text-xs)' }}>
-                              {JSON.stringify(point.config)}
-                            </code>
-                          </TableCell>
+                          {columns.length === 0
+                            ? (
+                                <TableCell>
+                                  <code style={{ fontFamily: 'var(--snap-font-mono)', fontSize: 'var(--snap-text-xs)' }}>
+                                    {JSON.stringify(point.config)}
+                                  </code>
+                                </TableCell>
+                              )
+                            : columns.map(column => {
+                                const text = pointFieldText(point.config[column.key])
+                                return (
+                                  <TableCell key={column.key} {...text !== undefined ? { title: text } : {}}>
+                                    {text ?? emptyMark}
+                                  </TableCell>
+                                )
+                              })}
                           <TableCell>
                             <div style={{ display: 'flex', gap: 'var(--snap-space-xs)' }}>
                               <Button size="sm" emphasis="ghost" onClick={() => props.onEditPoint(group, point)}>编辑</Button>
@@ -198,7 +218,7 @@ function DeviceCard(props: {
                       ))}
                       {group.points.length === 0 && (
                         <TableRow>
-                          <TableCell colSpan={4}>
+                          <TableCell colSpan={3 + Math.max(columns.length, 1)}>
                             <span style={{ color: 'var(--snap-color-muted)' }}>该分组暂无点位</span>
                           </TableCell>
                         </TableRow>

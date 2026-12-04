@@ -160,6 +160,17 @@ export function NumberInput({
       data-invalid={invalid || undefined}
       data-disabled={disabled === true || undefined}
     >
+      <button
+        {...part('number-input', 'step-down')}
+        type="button"
+        tabIndex={-1}
+        className="snap-number-input-step"
+        aria-label="减小"
+        disabled={disabled === true || (current !== undefined && min !== undefined && current <= min)}
+        onClick={() => stepBy(-1)}
+      >
+        −
+      </button>
       <input
         ref={fieldRef}
         className={cn('snap-input-field', fieldClassName)}
@@ -175,30 +186,17 @@ export function NumberInput({
         {...props}
         {...part('number-input', 'field')}
       />
-      <span className="snap-number-input-steps">
-        <button
-          {...part('number-input', 'step-up')}
-          type="button"
-          tabIndex={-1}
-          className="snap-number-input-step"
-          aria-label="增大"
-          disabled={disabled === true || (current !== undefined && max !== undefined && current >= max)}
-          onClick={() => stepBy(1)}
-        >
-          ＋
-        </button>
-        <button
-          {...part('number-input', 'step-down')}
-          type="button"
-          tabIndex={-1}
-          className="snap-number-input-step"
-          aria-label="减小"
-          disabled={disabled === true || (current !== undefined && min !== undefined && current <= min)}
-          onClick={() => stepBy(-1)}
-        >
-          －
-        </button>
-      </span>
+      <button
+        {...part('number-input', 'step-up')}
+        type="button"
+        tabIndex={-1}
+        className="snap-number-input-step"
+        aria-label="增大"
+        disabled={disabled === true || (current !== undefined && max !== undefined && current >= max)}
+        onClick={() => stepBy(1)}
+      >
+        +
+      </button>
     </div>
   )
 }

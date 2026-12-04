@@ -81,6 +81,19 @@
     padding: 0;
   }
 
+  /* The stepper is the number field's affordance; the UA spinner would
+   * otherwise render a second, unstyled one inside the field. Keyboard
+   * stepping (ArrowUp/ArrowDown) survives these rules. */
+  [data-snap-part='number-input.field'] {
+    appearance: textfield;
+  }
+
+  [data-snap-part='number-input.field']::-webkit-outer-spin-button,
+  [data-snap-part='number-input.field']::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
   [data-snap-component='textarea'] {
     display: flex;
   }
@@ -409,21 +422,34 @@
     min-width: 0;
   }
 
-  .snap-number-input-steps {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
+  /* The number field owns the standard control height: the steppers must not
+   * inflate it past every other control. */
+  .snap-number-input {
+    height: var(--snap-control-height-md);
   }
 
+  .snap-number-input[data-size='sm'] {
+    height: var(--snap-control-height-sm);
+  }
+
+  .snap-number-input[data-size='lg'] {
+    height: var(--snap-control-height-lg);
+  }
+
+  /* The steppers sit at the field's two ends (− left, + right) and keep their
+   * intrinsic size: only the value area flexes. */
   [data-snap-part='number-input.step-up'],
   [data-snap-part='number-input.step-down'] {
     display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
+    min-height: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
-    padding: 0 var(--snap-space-xs);
+    line-height: 1;
+    padding: 0;
   }
 
   [data-snap-part='number-input.step-up']:disabled,

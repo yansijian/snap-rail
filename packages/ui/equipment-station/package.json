@@ -1,7 +1,7 @@
 {
   "name": "@snap-rail/equipment-station",
   "description": "The built-in 设备管理 settings page: devices, groups, points and driver dialect forms over the semantic UI kit",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "main": "lib/page.js",
   "types": "lib/types/page.d.ts",

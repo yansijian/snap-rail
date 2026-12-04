@@ -206,6 +206,40 @@
     display: inline-flex;
   }
 
+  /* Number stepper ----------------------------------------------------- */
+  /* The value area keeps the field's rounded ends breathing room; the − / +
+   * buttons own the two ends, so the root padding shrinks to match. */
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.root'] {
+    padding: 0 var(--snap-space-sm);
+  }
+
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-up'],
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-down'] {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--snap-radius-sm);
+    color: var(--snap-color-muted);
+    font-size: var(--snap-text-md);
+    transition: background-color var(--snap-duration-fast) var(--snap-ease-standard),
+      color var(--snap-duration-fast) var(--snap-ease-standard);
+  }
+
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-up']:hover:not(:disabled),
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-down']:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--snap-color-text) 6%, transparent);
+    color: var(--snap-color-text);
+  }
+
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-up']:active:not(:disabled),
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-down']:active:not(:disabled) {
+    background: color-mix(in srgb, var(--snap-color-text) 12%, transparent);
+  }
+
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-up']:disabled,
+  :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='number-input.step-down']:disabled {
+    opacity: 0.35;
+  }
+
   /* Select ------------------------------------------------------------- */
   :is([data-snap-skin='default-light'], [data-snap-skin='default-dark']) [data-snap-part='select.trigger'] {
     border-radius: var(--snap-radius-md);

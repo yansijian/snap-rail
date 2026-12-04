@@ -251,6 +251,28 @@ describe('semantic component anatomy', () => {
     expect(html).toMatch(/data-snap-part="number-input.step-up"[^>]*disabled/)
   })
 
+  it('disables both steppers with the field and keeps the native field anatomy', () => {
+    const html = renderToStaticMarkup(
+      <NumberInput value={5} min={0} max={10} disabled onChange={() => {}} />,
+    )
+    expect(html).toContain('data-snap-part="number-input.field"')
+    expect(html).toContain('type="number"')
+    expect(html).toMatch(/data-snap-part="number-input.step-up"[^>]*disabled/)
+    expect(html).toMatch(/data-snap-part="number-input.step-down"[^>]*disabled/)
+  })
+
+  it('puts the − stepper left of the field and the + stepper right', () => {
+    const html = renderToStaticMarkup(
+      <NumberInput value={5} min={0} max={10} onChange={() => {}} />,
+    )
+    const down = html.indexOf('data-snap-part="number-input.step-down"')
+    const field = html.indexOf('data-snap-part="number-input.field"')
+    const up = html.indexOf('data-snap-part="number-input.step-up"')
+    expect(down).toBeGreaterThan(-1)
+    expect(field).toBeGreaterThan(down)
+    expect(up).toBeGreaterThan(field)
+  })
+
   it('renders a labelled radio group with the declared label part', () => {
     const html = renderToStaticMarkup(
       <RadioGroup label="采集模式" description="决定轮询的触发方式">
